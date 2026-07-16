@@ -1,0 +1,55 @@
+{% extends "base/base.html" %}
+
+{% block title %}Add Notification{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Add Notification</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Title</label>
+
+        <br><br>
+
+        <input
+            type="text"
+            name="title"
+            placeholder="Enter Notification Title"
+            required
+        >
+
+        <br><br>
+
+        <label>Message</label>
+
+        <br><br>
+
+        <textarea
+            name="message"
+            rows="6"
+            placeholder="Enter Notification Message"
+            required
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">
+            Add Notification
+        </button>
+
+        <a href="/notifications/">
+            <button type="button">
+                Cancel
+            </button>
+        </a>
+
+    </form>
+
+</section>
+
+{% endblock %}

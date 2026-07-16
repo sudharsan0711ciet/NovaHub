@@ -1,0 +1,37 @@
+{% extends 'base/base.html' %}
+
+{% block title %}New Borrow Request{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-card">
+
+        <h1>New Borrow Request</h1>
+
+        <p>Select a resource to borrow</p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="login-btn">
+                Submit Request
+            </button>
+
+        </form>
+
+        <br>
+
+        <a href="/borrow/">
+            ← Back to Borrow List
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

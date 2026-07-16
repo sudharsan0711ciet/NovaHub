@@ -1,0 +1,252 @@
+{% extends "base/base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Reports Dashboard</h1>
+
+    <!-- Search & Filter -->
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search Resource..."
+            value="{{ search }}"
+        >
+
+        <select name="category">
+
+            <option value="">All Categories</option>
+
+            {% for cat in categories %}
+
+            <option value="{{ cat }}"
+                {% if selected_category == cat %}
+                selected
+                {% endif %}
+            >
+                {{ cat }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <select name="status">
+
+            <option value="">All Status</option>
+
+            <option value="Pending"
+                {% if selected_status == "Pending" %}
+                selected
+                {% endif %}
+            >
+                Pending
+            </option>
+
+            <option value="Approved"
+                {% if selected_status == "Approved" %}
+                selected
+                {% endif %}
+            >
+                Approved
+            </option>
+
+            <option value="Returned"
+                {% if selected_status == "Returned" %}
+                selected
+                {% endif %}
+            >
+                Returned
+            </option>
+
+            <option value="Rejected"
+                {% if selected_status == "Rejected" %}
+                selected
+                {% endif %}
+            >
+                Rejected
+            </option>
+
+            <option value="Overdue"
+                {% if selected_status == "Overdue" %}
+                selected
+                {% endif %}
+            >
+                Overdue
+            </option>
+
+        </select>
+
+        <button type="submit">
+            🔍 Search
+        </button>
+
+        <a href="/reports/" class="clear-btn">
+            Clear
+        </a>
+
+    </form>
+
+    <!-- Statistics Cards -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3>📦 Total Resources</h3>
+            <h2>{{ total_resources }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>✅ Available Resources</h3>
+            <h2>{{ available_resources }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>📥 Borrowed Resources</h3>
+            <h2>{{ borrowed_resources }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>🔄 Returned Resources</h3>
+            <h2>{{ returned_resources }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>🟡 Pending Requests</h3>
+            <h2>{{ pending_requests }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>❌ Rejected Requests</h3>
+            <h2>{{ rejected_requests }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>⏰ Overdue Resources</h3>
+            <h2>{{ overdue_resources }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Resources Table -->
+
+    <h2>📦 Resources</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Total</th>
+                <th>Available</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for resource in resources %}
+
+            <tr>
+
+                <td>{{ resource.name }}</td>
+
+                <td>{{ resource.category }}</td>
+
+                <td>{{ resource.quantity }}</td>
+
+                <td>{{ resource.available }}</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="4">
+
+                    No Resources Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <br><br>
+
+    <!-- Borrow History -->
+
+    <h2>📋 Borrow History</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>User</th>
+
+                <th>Resource</th>
+
+                <th>Status</th>
+
+                <th>Borrow Date</th>
+
+                <th>Return Date</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for borrow in borrows %}
+
+            <tr>
+
+                <td>{{ borrow.user.username }}</td>
+
+                <td>{{ borrow.resource.name }}</td>
+
+                <td>{{ borrow.status }}</td>
+
+                <td>{{ borrow.borrow_date }}</td>
+
+                <td>{{ borrow.return_date }}</td>
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+
+                <td colspan="5">
+
+                    No Borrow Records Found
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+{% endblock %}

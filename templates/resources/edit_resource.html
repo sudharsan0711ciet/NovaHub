@@ -1,0 +1,31 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Edit Resource{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Edit Resource</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Update Resource
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/resources/">
+        <button>Back to Resources</button>
+    </a>
+
+</section>
+
+{% endblock %}

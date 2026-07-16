@@ -1,0 +1,31 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Add Resource{% endblock %}
+
+{% block content %}
+
+<section class="login-section">
+
+    <div class="login-card">
+
+        <h1>Add Resource</h1>
+
+        <p>Create a new resource</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="login-btn">
+                Save Resource
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

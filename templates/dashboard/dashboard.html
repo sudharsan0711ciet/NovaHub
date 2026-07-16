@@ -1,0 +1,77 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <h2>NovaHub</h2>
+
+        <ul>
+            <li><a href="/dashboard/">🏠 Dashboard</a></li>
+            <li><a href="/resources/">📦 Resources</a></li>
+            <li><a href="/categories/">📂 Categories</a></li>
+            <li><a href="/borrow/">🔄 Borrow</a></li>
+            <li><a href="/reports/">📊 Reports</a></li>
+            <li><a href="/logout/">🚪 Logout</a></li>
+        </ul>
+
+    </aside>
+
+    <section class="dashboard-content">
+
+        <h1>Dashboard</h1>
+
+        <p>Welcome to NovaHub Resource Management System.</p>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h2>{{resource_count}}</h2>
+                <p>Resources</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{user_count}}</h2>
+                <p>Users</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{borrow_count}}</h2>
+                <p>Borrow Requests</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{approved_cound}}</h2>
+                <p>Approval Rate</p>
+            </div>
+
+        </div>
+
+        <section class="quick-actions">
+
+            <div class="action-card">
+                <h3>📦 Add Resource</h3>
+                <p>Create and manage company resources.</p>
+            </div>
+
+            <div class="action-card">
+                <h3>👥 Manage Users</h3>
+                <p>View and manage all registered users.</p>
+            </div>
+
+            <div class="action-card">
+                <h3>📊 Reports</h3>
+                <p>Generate resource and borrow reports.</p>
+            </div>
+
+        </section>
+
+    </section>
+
+</div>
+
+{% endblock %}
